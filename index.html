@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizzLecturial • Modo Lector Komii (Versión Oficial V6)</title>
+
+  <!-- Tipografías Oficiales Stitch V6: Nunito Sans & Epilogue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Epilogue:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN con Tokens de Diseño Oficiales V6 -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8f4e00",
+            "primary-container": "#ff9f43",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#6d3a00",
+            "primary-fixed": "#ffdcc2",
+            "on-primary-fixed": "#2e1500",
+            "secondary": "#006492",
+            "secondary-container": "#53bcff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#004a6d",
+            "secondary-fixed": "#cae6ff",
+            "on-secondary-fixed": "#001e2f",
+            "tertiary": "#785a00",
+            "tertiary-container": "#dbb049",
+            "background": "#f4fafd",
+            "surface": "#f4fafd",
+            "surface-dim": "#d4dbdd",
+            "surface-bright": "#f4fafd",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eef5f7",
+            "surface-container": "#e8eff1",
+            "surface-container-high": "#e2e9ec",
+            "surface-container-highest": "#dde4e6",
+            "on-surface": "#161d1f",
+            "on-surface-variant": "#544437",
+            "outline": "#877365",
+            "outline-variant": "#dac2b1"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "margin-desktop": "2.5rem"
+          },
+          fontFamily: {
+            "display": ["Epilogue", "Nunito Sans", "sans-serif"],
+            "body-md": ["Nunito Sans", "sans-serif"],
+            "label-sm": ["Nunito Sans", "sans-serif"],
+            "label-md": ["Nunito Sans", "sans-serif"],
+            "label-lg": ["Nunito Sans", "sans-serif"],
+            "headline-sm": ["Nunito Sans", "sans-serif"],
+            "headline-md": ["Nunito Sans", "sans-serif"],
+            "headline-lg": ["Nunito Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#f4fafd] text-[#161d1f] font-body-md min-h-screen flex flex-col antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- Canvas de Confeti para celebraciones -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast flotante para avisos -->
+  <div id="app-toast">
+    <span class="material-symbols-outlined text-orange-400">info</span>
+    <span id="toast-text">Aviso</span>
+  </div>
+
+  <!-- =========================================================================
+       V6 - PANTALLA 1: INICIO OFICIAL
+       ========================================================================= -->
+  <div id="view-home" class="app-view active">
+    <!-- Header / Barra de Navegación V6 -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-highest/60 transition-all">
+      <div class="max-w-[1120px] mx-auto px-margin md:px-margin-desktop h-16 flex items-center justify-between">
+        <div class="flex items-center gap-space-md">
+          <a class="flex items-center gap-space-xs group" data-action="go-home" href="#">
+            <span class="font-headline-sm text-headline-sm text-on-surface font-black tracking-tight">QuizzLecturial</span>
+          </a>
+          <nav class="flex items-center gap-space-md ml-space-md text-on-surface-variant font-label-md text-label-md">
+            <a class="hover:text-primary transition-colors text-primary font-bold" data-action="go-home" href="#">Inicio</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal V6 Inicio -->
+    <main class="w-full flex-1 pt-16 bg-surface-container-lowest max-w-[1120px] mx-auto px-margin md:px-margin-desktop">
+      <div class="flex flex-col w-full pb-space-xl">
+        <!-- Hero Section con Tarjeta Táctil V6 -->
+        <div class="relative w-full overflow-hidden rounded-3xl bg-gradient-to-b from-surface-container-low via-surface-container-lowest to-surface-container-low px-space-md py-space-xl md:px-margin-desktop md:py-16 my-space-md border border-surface-container-highest/40">
+          <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-secondary-fixed opacity-40 blur-3xl pointer-events-none"></div>
+          <div class="absolute top-1/3 -right-16 w-80 h-80 rounded-full bg-primary-fixed opacity-50 blur-3xl pointer-events-none"></div>
+
+          <div class="relative max-w-4xl mx-auto flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-space-sm px-space-md py-1.5 rounded-full bg-surface-container-lowest shadow-[0_3px_0_#dde4e6] mb-space-lg">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-extrabold">TEST DE PERSONALIDAD LECTORA 2026</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl md:text-display text-on-surface max-w-2xl leading-[1.15] mb-space-md tracking-tight font-extrabold">
+              ¿Qué tipo de <span class="text-primary relative inline-block">lector eres?<span class="absolute left-0 bottom-1 w-full h-2.5 bg-primary-container/25 -z-10 rounded-full"></span></span>
+            </h1>
+
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-space-xl leading-relaxed">
+              Descubre tu arquetipo literario oficial en 7 preguntas rápidas e ilustradas. Desbloquea tu compañero y obtén recomendaciones a tu medida.
+            </p>
+
+            <!-- Card de Imagen Central con Banner Oficial -->
+            <div class="relative w-full max-w-3xl my-space-xs rounded-2xl bg-surface-container-lowest shadow-[0_6px_0_#dde4e6] p-space-md md:p-space-lg flex flex-col items-center border border-surface-container-highest/60">
+              <div class="w-full rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center">
+                <img alt="Mascotas lectoras de QuizzLecturial" class="w-full h-auto object-cover max-h-[400px] hover:scale-[1.01] transition-transform duration-300" src="assets/mascotas/familia_mascotas.png">
+              </div>
+            </div>
+
+            <!-- Botón Principal V6 -->
+            <div class="mt-space-xl flex flex-col items-center gap-space-md w-full max-w-xs">
+              <a class="btn-v6-primary group w-full py-4 px-space-xl rounded-2xl font-headline-sm text-headline-sm flex items-center justify-center gap-space-sm select-none cursor-pointer" href="#" id="btn-start-test">
+                <span>¡EMPEZAR QUIZ AHORA!</span>
+                <span class="material-symbols-outlined font-extrabold text-[22px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer V6 -->
+    <footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest/60 py-space-md text-center text-xs text-on-surface-variant">
+      <div class="max-w-[1120px] mx-auto px-margin">
+        <p class="font-bold text-on-surface">QuizzLecturial • Modo Lector Komii 2026</p>
+        <p class="text-[11px] text-outline mt-0.5">Versión Oficial V6. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- =========================================================================
+       V6 - PANTALLA 2: CUESTIONARIO DE JUEGO (COMPACTO Y SIN SCROLL VERTICAL)
+       ========================================================================= -->
+  <div id="view-quiz" class="app-view">
+    <!-- Header Fijo V6 Compacto sin icono de libro -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-highest/60">
+      <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <a class="flex items-center gap-2 group" data-action="go-home" href="#">
+          <span class="font-black text-lg text-on-surface">QuizzLecturial</span>
+        </a>
+        <div class="flex items-center gap-2 text-xs font-bold text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-[18px]">sports_esports</span>
+          <span>Modo Quiz Oficial V6</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="w-full pt-14 flex-1 flex flex-col">
+      <!-- Barra de Estado y Progreso V6 Compacta -->
+      <div class="w-full bg-surface-bright py-2.5 px-4 md:px-8 border-b border-surface-variant/40 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+          <a id="v6-btn-pause-exit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all text-xs font-bold active:scale-95 cursor-pointer shadow-sm border border-surface-container-highest/40" href="#">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+            <span>Pausar y salir</span>
+          </a>
+
+          <div class="flex-1 max-w-xl flex flex-col gap-1">
+            <div class="flex items-center justify-between text-xs font-bold text-on-surface-variant">
+              <span id="v6-question-number" class="tracking-wider uppercase text-primary font-black">PREGUNTA 1 DE 7</span>
+              <span id="v6-question-percentage" class="px-2 py-0.5 rounded-full font-bold text-[#006492] bg-[#cae6ff]/50 border border-[#8cceff]/40 transition-all text-[11px]">14% completado</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-dim overflow-hidden p-0.5 shadow-inner">
+              <div id="v6-progress-bar" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 14%; background: linear-gradient(90deg, #ff9f43 0%, #53bcff 100%);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área de Contenido a 2 Columnas V6 Compacta -->
+      <div class="w-full py-3 md:py-4 px-4 md:px-8 flex-1">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Columna Izquierda: Preguntas y Opciones -->
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <div class="w-full bg-surface-container-lowest rounded-2xl p-4 md:p-5 shadow-sm border border-surface-variant/40 flex flex-col gap-1.5">
+              <div class="inline-flex items-center gap-1.5 text-xs font-black text-secondary uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[16px]">psychology_alt</span>
+                <span>Descubre tu perfil lector</span>
+              </div>
+              <h1 id="v6-question-title" class="text-xl md:text-2xl font-black text-on-surface leading-snug">
+                Encuentras una historia que te llama la atención. ¿Qué haces primero?
+              </h1>
+              <p id="v6-question-subtitle" class="text-xs md:text-sm font-semibold text-on-surface-variant">
+                Selecciona la opción que mejor describe tu impulso natural al descubrir una nueva historia.
+              </p>
+            </div>
+
+            <!-- Opciones Duolingo 3D V6 (A, B, C, D) Compactas -->
+            <div class="flex flex-col gap-2.5" id="v6-options-group">
+              <!-- Opciones inyectadas dinámicamente -->
+            </div>
+
+            <!-- Botones de Navegación del Quiz (Siempre visibles sin bajar pantalla) -->
+            <div class="flex items-center justify-between pt-1 gap-3">
+              <button id="v6-btn-prev" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs md:text-sm font-bold transition-all border border-surface-container-highest/60 cursor-pointer shadow-sm active:translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed" type="button" disabled>
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                <span>Anterior</span>
+              </button>
+              <button id="v6-btn-next" class="btn-v6-primary flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider transition-all duration-100 shadow-md ml-auto cursor-pointer" type="button" disabled>
+                <span id="v6-next-btn-text">SIGUIENTE PREGUNTA</span>
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Mascota Compañera Compacta -->
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <div class="w-full bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-variant/40 flex flex-col items-center text-center relative overflow-hidden transition-all duration-300">
+              <!-- Bocadillo de Diálogo Superior -->
+              <div class="w-full bg-[#fff8f0] border border-[#ff9f43]/40 p-2.5 rounded-xl mb-1.5 relative text-xs font-bold text-[#6d3a00] shadow-sm">
+                <p id="v6-companion-bubble" class="leading-snug">“¡Una gran aventura empieza en la primera página!”</p>
+                <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#fff8f0] border-b border-r border-[#ff9f43]/40 rotate-45"></div>
+              </div>
+
+              <!-- Ilustración de la Mascota Compacta -->
+              <div class="relative w-32 h-36 flex items-center justify-center my-0.5">
+                <img id="v6-companion-img" alt="Mascota Compañera" class="w-28 h-32 object-contain mx-auto filter drop-shadow-md anim-nubo-bounce pointer-events-none" src="assets/mascotas/1-nubo.png">
+              </div>
+
+              <!-- Título y Badge -->
+              <div class="mt-1 flex flex-col items-center gap-1">
+                <h2 id="v6-companion-title" class="text-lg font-black text-on-surface tracking-tight">El Explorador</h2>
+                <span id="v6-companion-badge" class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[#8f4e00] bg-[#ffdcc2]/70 shadow-sm">
+                  CURIOSO Y DESCUBRIDOR
+                </span>
+              </div>
+            </div>
+
+            <!-- Tarjeta Informativa Inferior Compacta -->
+            <div class="w-full bg-surface-container-low p-3 rounded-xl border border-surface-variant/40 flex items-start gap-2.5 shadow-sm">
+              <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">info</span>
+              <div class="flex flex-col text-[11px] text-on-surface-variant leading-relaxed">
+                <span class="font-bold text-on-surface">Test lúdico de lectura</span>
+                <span>Cada respuesta suma 1 punto. Descubre tu perfil oficial sin evaluaciones rígidas.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =========================================================================
+       V6 - PANTALLA 3: DESCUBRIMIENTO (RULETA DE MASCOTAS QUE APARECEN Y DESAPARECEN)
+       ========================================================================= -->
+  <div id="view-discovering" class="app-view">
+    <main class="w-full flex-1 pt-16 bg-surface-container-lowest max-w-[1120px] mx-auto px-margin md:px-margin-desktop min-h-screen flex items-center justify-center">
+      <div class="flex flex-col w-full items-center justify-center py-space-xl">
+        <div class="relative w-full max-w-[620px] mx-auto flex flex-col items-center">
+          <!-- Card Container Táctil V6 -->
+          <div class="w-full bg-surface-container-lowest rounded-2xl shadow-[0_8px_30px_rgba(0,100,146,0.06),0_4px_0_#dde4e6] p-space-lg md:p-space-xl flex flex-col items-center relative overflow-hidden border border-surface-container-highest/60">
+            <!-- Halo Superior -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-48 bg-gradient-to-b from-secondary-fixed/40 via-primary-fixed/30 to-transparent blur-3xl pointer-events-none rounded-full"></div>
+
+            <!-- Badge Superior -->
+            <div class="inline-flex items-center gap-space-xs px-space-md py-space-xs bg-primary-fixed text-on-primary-fixed rounded-full shadow-[0_2px_0_#ffb77a] mb-space-lg select-none">
+              <span class="material-symbols-outlined text-[16px] animate-spin text-primary" style="animation-duration: 2s;">sync</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold text-primary">DESCUBRIENDO TU ARQUETIPO</span>
+            </div>
+
+            <h1 class="font-headline-lg text-2xl md:text-3xl font-extrabold text-on-surface text-center mb-space-sm leading-tight max-w-[500px]">
+              ¿Cuál será tu compañero lector?
+            </h1>
+            <p id="v6-disc-subtitle" class="font-body-md text-body-md text-on-surface-variant text-center max-w-[460px] mb-space-lg leading-relaxed">
+              Examinando tus preferencias entre los 7 personajes de QuizzLecturial...
+            </p>
+
+            <!-- Animación Central de Ruleta: Las mascotas aparecen y desaparecen alternando -->
+            <div class="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center mb-space-md">
+              <div class="absolute inset-0 rounded-full bg-secondary-fixed/30 animate-ping opacity-50" style="animation-duration: 2.8s;"></div>
+              <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-secondary-fixed/60 via-surface-container-low to-primary-fixed/60 animate-pulse" style="animation-duration: 2s;"></div>
+
+              <!-- SVG Constelación Giratoria -->
+              <svg class="absolute inset-0 w-full h-full anim-spin-slow text-secondary-container opacity-40" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-dasharray="4 6" stroke-width="1.5"></circle>
+                <circle cx="50" cy="4" fill="#006492" r="3"></circle>
+                <circle cx="96" cy="50" fill="#ff9f43" r="2.5"></circle>
+                <circle cx="50" cy="96" fill="#006492" r="3"></circle>
+                <circle cx="4" cy="50" fill="#ff9f43" r="2.5"></circle>
+              </svg>
+
+              <!-- Avatar Core con Efecto Roulette -->
+              <div class="relative z-10 w-44 h-44 md:w-48 md:h-48 rounded-full bg-surface-container-lowest shadow-[0_8px_24px_rgba(0,100,146,0.12),0_4px_0_#cae6ff] flex items-center justify-center overflow-hidden p-space-md border-2 border-primary-fixed">
+                <img id="v6-disc-pet-1" alt="Mascota en evaluación" class="max-h-36 md:max-h-40 w-auto object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.08)] select-none roulette-mascot-transition roulette-fade-in" src="assets/mascotas/1-nubo.png">
+              </div>
+
+              <!-- Chispas decorativas -->
+              <div class="absolute -top-1 -right-1 bg-surface-container-lowest text-primary rounded-full p-space-xs shadow-[0_2px_0_#dac2b1] animate-bounce" style="animation-duration: 1.8s;">
+                <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              </div>
+              <div class="absolute bottom-2 -left-2 bg-surface-container-lowest text-secondary rounded-full p-space-xs shadow-[0_2px_0_#cae6ff] animate-bounce" style="animation-duration: 2.2s; animation-delay: 0.3s;">
+                <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: 'FILL' 1;">search</span>
+              </div>
+            </div>
+
+            <!-- Etiqueta dinámica de la mascota que está pasando en la ruleta -->
+            <div class="h-8 flex items-center justify-center mb-space-lg">
+              <span id="v6-disc-cycling-name" class="px-4 py-1 rounded-full bg-surface-container-low text-primary font-black text-sm tracking-wide border border-surface-container-highest/60 transition-all">
+                ¿Será Explorador...?
+              </span>
+            </div>
+
+            <!-- Barra de Progreso Activa V6 -->
+            <div class="w-full max-w-[480px] flex flex-col gap-space-xs mb-space-xl">
+              <div class="flex items-center justify-between">
+                <span id="v6-disc-phase-label" class="font-label-md text-label-md text-secondary font-bold tracking-tight">Evaluando respuestas...</span>
+                <span id="v6-disc-percentage-label" class="font-headline-sm text-headline-sm text-primary font-extrabold tracking-tight">15%</span>
+              </div>
+              <div class="w-full h-4 bg-surface-container-high rounded-full overflow-hidden p-0.5 relative shadow-inner">
+                <div id="v6-disc-progress-fill" class="h-full bg-gradient-to-r from-secondary-container via-primary-container to-primary rounded-full transition-all duration-300 ease-out relative" style="width: 15%;">
+                  <div class="absolute top-0.5 left-2 right-2 h-1 bg-surface-container-lowest/40 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Indicadores de Pasos de Cálculo V6 -->
+            <div class="w-full max-w-[480px] flex flex-col gap-space-sm">
+              <div class="flex items-center gap-space-md p-space-sm md:p-space-md bg-surface-container-low rounded-xl shadow-[0_2px_0_#dde4e6]">
+                <div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 shadow-[0_2px_0_#8cceff]">
+                  <span class="material-symbols-outlined text-[18px] font-bold text-secondary">check</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">Respuestas registradas (7/7)</span>
+              </div>
+
+              <div class="flex items-center gap-space-md p-space-sm md:p-space-md bg-surface-container-low rounded-xl shadow-[0_2px_0_#dde4e6]">
+                <div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 shadow-[0_2px_0_#8cceff]">
+                  <span class="material-symbols-outlined text-[18px] font-bold text-secondary">check</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">Conteo de puntos por arquetipo</span>
+              </div>
+
+              <div class="flex items-center gap-space-md p-space-sm md:p-space-md bg-primary-fixed/40 rounded-xl shadow-[0_2px_0_#ffdcc2]">
+                <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-[0_2px_0_#6d3a00]">
+                  <span class="material-symbols-outlined text-[18px] font-bold text-on-primary-container animate-spin" style="animation-duration: 1.8s;">autorenew</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-primary-fixed font-bold">Revelando tu arquetipo oficial...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =========================================================================
+       V6 - PANTALLA 4: RESULTADO OFICIAL
+       ========================================================================= -->
+  <div id="view-result" class="app-view">
+    <header class="fixed top-0 left-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-highest/60">
+      <div class="max-w-[1120px] mx-auto px-margin md:px-margin-desktop h-16 flex items-center justify-between">
+        <a class="flex items-center gap-2 group" data-action="go-home" href="#">
+          <span class="font-black text-lg text-on-surface">QuizzLecturial</span>
+        </a>
+        <a id="v6-res-restart-test" class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs cursor-pointer select-none font-bold" href="#">
+          ← REHACER TEST
+        </a>
+      </div>
+    </header>
+
+    <main class="w-full flex-1 pt-20 bg-surface-container-lowest max-w-[1120px] mx-auto px-margin md:px-margin-desktop pb-16">
+      <div class="w-full max-w-[680px] mx-auto py-space-lg flex flex-col items-center">
+        <!-- Tarjeta Oficial de Colección V6 -->
+        <div id="collectible-card" class="w-full bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl shadow-[0_6px_0_#dac2b1] border border-outline-variant/40 flex flex-col items-center relative">
+          <!-- Header de Tarjeta -->
+          <div class="flex items-center justify-between w-full pb-space-md border-b border-slate-100">
+            <span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-bold">RESULTADO OFICIAL • QUIZZLECTURIAL 2026</span>
+            <div class="inline-flex items-center gap-1 text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full font-label-sm text-label-sm font-bold">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              <span>Verificado</span>
+            </div>
+          </div>
+
+          <!-- Avatar Circular de la Mascota Oficial V6 -->
+          <div class="relative w-44 h-44 rounded-full bg-gradient-to-b from-primary-fixed via-secondary-fixed/30 to-surface-container-low flex items-center justify-center shadow-[inset_0_2px_6px_rgba(0,0,0,0.06)] my-space-sm overflow-hidden border-2 border-primary-fixed">
+            <img id="v6-res-mascot-img" alt="Personaje Mascota" class="w-36 h-auto object-contain select-none transform hover:scale-105 transition-transform duration-300" src="assets/mascotas/1-nubo.png">
+          </div>
+
+          <!-- Título y Frase -->
+          <div class="text-center mt-space-sm w-full">
+            <span id="v6-res-order" class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Arquetipo 01 / 07</span>
+            <h1 id="v6-res-title" class="font-display text-3xl md:text-4xl font-extrabold text-on-surface tracking-tight mt-1">
+              EL EXPLORADOR
+            </h1>
+            <p id="v6-res-quote" class="font-body-md text-body-md text-on-surface-variant italic mt-space-xs max-w-[480px] mx-auto font-medium">
+              «Siempre hay una historia por descubrir.»
+            </p>
+            <p id="v6-res-desc" class="font-body-md text-body-md text-on-surface mt-space-sm max-w-[540px] mx-auto leading-relaxed">
+              Tu relación con los libros no se rige por modas ni obligaciones. Lees guiado por la curiosidad pura: saltas entre géneros, descubres joyas antes de que se vuelvan virales y vives cada lectura como una auténtica expedición.
+            </p>
+          </div>
+
+          <!-- 3 Superpoderes de Lectura V6 -->
+          <div class="w-full flex flex-col gap-space-sm mt-space-lg">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs font-black">
+              <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+              <span>Tus 3 Superpoderes de Lectura</span>
+            </h3>
+
+            <div id="v6-res-powers-container" class="space-y-space-sm">
+              <!-- Superpoderes inyectados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Botón Exclusivo de Pantalla 4: Ver Tarjeta Oficial -->
+          <div class="w-full flex flex-col gap-space-sm mt-space-lg pt-space-xs">
+            <button id="v6-res-go-to-share" class="w-full btn-v6-primary py-4 px-space-lg rounded-xl shadow-[0_4px_0_#6d3a00] flex items-center justify-center gap-space-sm cursor-pointer select-none font-black text-base" type="button">
+              <span class="material-symbols-outlined text-[24px]">style</span>
+              <span>VER TARJETA OFICIAL</span>
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =========================================================================
+       V6 - PANTALLA 5: COMPARTIR Y KOMII APP
+       ========================================================================= -->
+  <div id="view-share" class="app-view">
+    <!-- Navbar Fija V6 -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-highest/60">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a class="flex items-center gap-2 group" data-action="go-home" href="#">
+          <span class="font-black text-lg text-on-surface">QuizzLecturial</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer font-bold" data-action="go-home" href="#">
+            Inicio
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="w-full pt-20 bg-white min-h-[calc(100vh-140px)] pb-16">
+      <div class="flex flex-col w-full">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+          <!-- Título V6 -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-fixed text-secondary">
+                <span class="material-symbols-outlined text-[24px]">verified</span>
+              </span>
+              <div>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Paso 5 de 5 Completado</span>
+                <h1 class="font-headline-lg text-2xl md:text-3xl text-on-surface font-extrabold">¡Tu Tarjeta Oficial de Lector!</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- COLUMNA IZQUIERDA: Personalización y Tarjeta Coleccionable V6 -->
+            <section class="lg:col-span-6 xl:col-span-5 flex flex-col gap-4">
+
+              <!-- Módulo para personalizar el nombre del lector -->
+              <div class="bg-surface-container-low rounded-2xl p-4 border border-surface-container-highest/60 flex flex-col gap-2.5 shadow-sm">
+                <label for="v6-reader-name-input" class="text-xs font-black uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-primary text-[18px]">badge</span>
+                  <span>Personaliza tu tarjeta con tu nombre o apodo:</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <input id="v6-reader-name-input" type="text" maxlength="24" placeholder="Escribe tu nombre (ej. Carlos, Camila...)" class="w-full bg-white rounded-xl border-2 border-slate-200 px-3.5 py-2 text-sm font-bold text-on-surface placeholder-slate-400 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all shadow-inner">
+                  <button id="v6-btn-apply-name" type="button" class="btn-v6-primary px-4 py-2 rounded-xl text-xs font-black tracking-wide shrink-0 cursor-pointer">
+                    APLICAR
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tarjeta Coleccionable Renderizada -->
+              <div id="captureCard" class="relative overflow-hidden rounded-[28px] bg-surface-container-lowest p-6 sm:p-7 shadow-xl shadow-surface-container-highest/60 flex flex-col gap-5 border-2 border-slate-200 w-full">
+                <div class="absolute top-0 right-0 w-44 h-44 rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-tertiary-fixed/30 blur-2xl pointer-events-none"></div>
+
+                <!-- Cabecera de la Tarjeta Oficial -->
+                <div class="relative z-10 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="flex flex-col">
+                      <span class="font-headline-sm text-headline-sm leading-tight text-on-surface font-black">QuizzLecturial</span>
+                      <span class="font-label-sm text-label-sm text-outline font-bold">Perfil Lector Oficial 2026</span>
+                    </div>
+                  </div>
+                  <span id="v6-share-rarity" class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase font-bold">
+                    Rango Raro ★★★
+                  </span>
+                </div>
+
+                <!-- Avatar Central, Nombre Personalizado y Título -->
+                <div class="relative z-10 flex flex-col items-center text-center my-1">
+                  <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-surface-container flex items-center justify-center shadow-inner mb-3">
+                    <div class="absolute inset-2 rounded-full bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+                      <img id="v6-share-card-img" alt="Mascota alegre" class="w-28 h-28 sm:w-36 sm:h-36 object-contain" src="assets/mascotas/1-nubo.png">
+                    </div>
+                    <div class="absolute -bottom-1 right-2 w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-md">
+                      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">explore</span>
+                    </div>
+                  </div>
+
+                  <!-- Nombre del Lector Personalizado -->
+                  <div class="mb-1">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-extrabold tracking-wide">
+                      Lector: <span id="v6-share-reader-name">Lector Komii</span>
+                    </span>
+                  </div>
+
+                  <h2 id="v6-share-card-title" class="text-2xl sm:text-3xl text-on-surface font-extrabold tracking-tight">
+                    SOY EXPLORADOR
+                  </h2>
+                  <p id="v6-share-card-quote" class="font-body-md text-body-md italic text-outline max-w-xs mt-0.5 font-medium">
+                    «Siempre hay una historia por descubrir.»
+                  </p>
+                </div>
+
+                <!-- 3 Barras de Atributos V6 -->
+                <div class="relative z-10 space-y-3 bg-surface-bright rounded-2xl p-4 shadow-sm border border-slate-100">
+                  <div class="space-y-1">
+                    <div class="flex justify-between items-center font-label-md text-label-md">
+                      <span class="flex items-center gap-1.5 text-on-surface font-bold">
+                        <span class="material-symbols-outlined text-[16px] text-tertiary">psychology</span> Curiosidad Lectora
+                      </span>
+                      <span id="v6-share-pct-curiosity" class="text-tertiary font-bold">95%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden">
+                      <div id="v6-share-bar-curiosity" class="h-full bg-primary-container rounded-full transition-all duration-700" style="width: 95%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="flex justify-between items-center font-label-md text-label-md">
+                      <span class="flex items-center gap-1.5 text-on-surface font-bold">
+                        <span class="material-symbols-outlined text-[16px] text-secondary">style</span> Diversidad de Géneros
+                      </span>
+                      <span id="v6-share-pct-diversity" class="text-secondary font-bold">90%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden">
+                      <div id="v6-share-bar-diversity" class="h-full bg-secondary-container rounded-full transition-all duration-700" style="width: 90%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="flex justify-between items-center font-label-md text-label-md">
+                      <span class="flex items-center gap-1.5 text-on-surface font-bold">
+                        <span class="material-symbols-outlined text-[16px] text-primary">volunteer_activism</span> Pasión Narrativa
+                      </span>
+                      <span id="v6-share-pct-passion" class="text-primary font-bold">88%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden">
+                      <div id="v6-share-bar-passion" class="h-full bg-primary rounded-full transition-all duration-700" style="width: 88%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pie de Tarjeta -->
+                <div class="relative z-10 flex items-center justify-between pt-2 text-outline">
+                  <span class="font-label-sm text-label-sm flex items-center gap-1 font-bold">
+                    <span class="material-symbols-outlined text-[14px]">link</span> quizzlecturial.app
+                  </span>
+                  <span class="font-label-sm text-label-sm font-bold">Edición Anual 2026</span>
+                </div>
+              </div>
+
+              <!-- Botón Descargar Tarjeta (Texto simplificado solicitado por el usuario) -->
+              <button id="v6-share-btn-download" class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-on-primary font-label-lg text-label-lg uppercase tracking-wider shadow-sm transition-all duration-100 active:translate-y-1 select-none cursor-pointer font-extrabold" style="background-color: rgb(255, 159, 67); border-bottom: 4px solid rgb(214, 120, 37);">
+                <span class="material-symbols-outlined text-[22px]">download</span>
+                <span>Descargar tarjeta</span>
+              </button>
+
+              <!-- Consejo de Lectura V6 -->
+              <div class="rounded-2xl bg-surface-container-lowest p-4 sm:p-5 flex items-start gap-4 shadow-sm border border-surface-container-highest/60">
+                <div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">lightbulb</span>
+                </div>
+                <div class="space-y-1">
+                  <h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Consejo para tu ritmo de lectura</h4>
+                  <p id="v6-share-tip" class="font-body-sm text-body-sm text-outline">
+                    Como <strong>Explorador</strong>, tu curiosidad es tu superpoder. Leer tandas cortas de 15 minutos en pausas diarias te permite terminar 2 libros o cómics cada mes sin fatiga mental.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: Sección Oficial de Komii App V6 -->
+            <section class="lg:col-span-6 xl:col-span-7 flex flex-col gap-6">
+              <div class="relative overflow-hidden rounded-[28px] bg-surface-container-lowest p-6 sm:p-8 lg:p-9 shadow-xl shadow-surface-container-highest/60 flex flex-col justify-between border-2 border-slate-200">
+                <div class="absolute -top-16 -right-16 w-60 h-60 rounded-full bg-secondary-fixed/40 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-2 mb-2">
+                  <span class="px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm uppercase tracking-wide font-bold">
+                    Recomendación de QuizzLecturial
+                  </span>
+                </div>
+
+                <div class="relative z-10 space-y-2 mb-6">
+                  <h3 class="text-2xl sm:text-3xl text-on-surface leading-snug font-extrabold">
+                    ¿Tienes manga, cómics y libros guardados que nunca abres?
+                  </h3>
+                  <p class="font-body-lg text-body-lg text-outline leading-relaxed max-w-xl">
+                    Komii los reúne en una sola app, sin internet y sin anuncios. Lo que ya tienes, por fin listo para leer.
+                  </p>
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-2">
+                  <div class="md:col-span-7 space-y-3.5">
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-lowest border border-surface-container-highest/60 shadow-sm">
+                      <div class="w-8 h-8 rounded-full bg-[#58cc02] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">check</span>
+                      </div>
+                      <div>
+                        <h5 class="text-[16px] leading-tight font-bold text-on-surface">Sin anuncios, sin interrupciones</h5>
+                        <p class="text-[14px] text-on-surface-variant mt-0.5">Nada se mete entre tú y la página.</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-lowest border border-surface-container-highest/60 shadow-sm">
+                      <div class="w-8 h-8 rounded-full bg-[#1cb0f6] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">check</span>
+                      </div>
+                      <div>
+                        <h5 class="text-[16px] leading-tight font-bold text-on-surface">Funciona sin internet</h5>
+                        <p class="text-[14px] text-on-surface-variant mt-0.5">Lee en el bus, de viaje o sin datos.</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-container-lowest border border-surface-container-highest/60 shadow-sm">
+                      <div class="w-8 h-8 rounded-full bg-[#58cc02] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">check</span>
+                      </div>
+                      <div>
+                        <h5 class="text-[16px] leading-tight font-bold text-on-surface">Retoma justo donde lo dejaste</h5>
+                        <p class="text-[14px] text-on-surface-variant mt-0.5">"Continuar leyendo" te devuelve a tu página exacta.</p>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-2">
+                      <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-bold">Formatos soportados:</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-surface-container font-label-md text-label-md text-on-surface font-bold">.CBR</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-surface-container font-label-md text-label-md text-on-surface font-bold">.PDF</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-surface-container font-label-md text-label-md text-on-surface font-bold">.TXT</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-surface-container/60 font-label-md text-label-md text-outline font-bold">Pronto más</span>
+                    </div>
+                  </div>
+
+                  <!-- Mockup Teléfono Komii -->
+                  <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-56 sm:w-60 rounded-[34px] bg-on-surface p-2.5 shadow-2xl transition-all">
+                      <div class="w-16 h-3.5 bg-surface-container-highest/20 mx-auto rounded-full mb-2"></div>
+                      <div class="rounded-[24px] bg-[#1f34e6] overflow-hidden flex flex-col aspect-[4/5] relative shadow-inner">
+                        <img src="assets/komii_promo.png" alt="Komii - Lleva tu biblioteca" class="w-full h-full object-cover object-top">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Footer de Komii con Botón SIN enlace externo -->
+                <div class="relative z-10 pt-6 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-surface-container-highest/60">
+                  <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                    <div class="inline-flex items-center gap-1.5 shrink-0">
+                      <span class="material-symbols-outlined text-primary-container text-[20px]">android</span>
+                      <span class="text-xs text-outline font-bold tracking-wide">Exclusivo para Android</span>
+                    </div>
+                    <span class="hidden sm:inline text-surface-dim font-bold">•</span>
+                    <p class="text-xs text-outline font-medium">Pago único, sin suscripción.</p>
+                  </div>
+
+                  <!-- Botón Descargar Komii: No navega a ningún lado -->
+                  <a href="#" data-action="komii-download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-2xl text-on-primary font-label-lg text-label-lg uppercase tracking-wider transition-all duration-100 active:translate-y-1 select-none cursor-pointer shrink-0 font-extrabold shadow-sm" style="background-color: rgb(96, 181, 255); border-bottom: 4px solid rgb(59, 143, 224);">
+                    <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+                    <span>Descargar Komii</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest/60 py-space-md text-center text-xs text-on-surface-variant">
+      <div class="max-w-[1120px] mx-auto px-margin">
+        <p>QuizzLecturial • Modo Lector Komii 2026. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
